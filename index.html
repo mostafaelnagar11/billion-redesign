@@ -543,7 +543,7 @@ function drawResult(){const won=RES.you.g>RES.riv.g;
   return `<span class="tk ${k}${card?' dc':''}" style="left:${x}%;top:${y}px;animation-delay:${.25+i*.06+(k==='riv'?.4:0)}s"><i>${ph?`<img src="${PH[ph]}" alt="">`:p}${g[n]?`<em><svg viewBox="19 22 26 26" aria-hidden="true">${BALL}</svg>${g[n]}</em>`:''}</i><b>${esc(n)}</b></span>`}).join('')+'</div>'};
  const [pl,pa,px,py]=RES.st[0];
  $('#pitch').setAttribute('aria-label',`Line-ups. Your XI: ${RES.you.lu.map(l=>l[0]).join(', ')}. Rival XI: ${RES.riv.lu.map(l=>l[0]).join(', ')}. Possession ${px}% to ${py}%.`);
- $('#pitch').innerHTML=`<svg class="ln" viewBox="0 0 358 354" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="342" height="338" rx="4"/><path d="M8 177h342"/><circle cx="179" cy="177" r="40"/><circle cx="179" cy="177" r="3" fill="rgba(255,255,255,.4)"/><path d="M99 8v46h160V8M139 8v16h80V8M99 346v-46h160v46M139 346v-16h80v16"/><path d="M153 54a30 30 0 0 0 52 0M153 300a30 30 0 0 1 52 0"/></svg>`
+ $('#pitch').innerHTML=`<svg class="ln" viewBox="0 0 358 354" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" aria-hidden="true"><path d="M0 177h358"/><circle cx="179" cy="177" r="40"/><circle cx="179" cy="177" r="3" fill="rgba(255,255,255,.4)"/><path d="M99 0v54h160V0M139 0v24h80V0M99 354v-54h160v54M139 354v-24h80v24"/><path d="M153 54a30 30 0 0 0 52 0M153 300a30 30 0 0 1 52 0"/></svg>`
   +half('riv',won)+half('you',!won);
  $('#poss').innerHTML=`<i class="l" style="width:${px}%">${px}%</i><i class="r">${py}%</i><span>${pl} · <u>${pa}</u></span>`;
  const ICO={Shots:`<svg viewBox="19 22 26 26" aria-hidden="true">${BALL}</svg>`,
