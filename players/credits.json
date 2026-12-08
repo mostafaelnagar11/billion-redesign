@@ -1,0 +1,62 @@
+{
+ "haaland": {
+  "file": "Erling Haaland 2023 (cropped-v2).jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Jacek Stanislawek",
+  "page": "https://commons.wikimedia.org/wiki/File:Erling_Haaland_2023_(cropped-v2).jpg"
+ },
+ "julio": {
+  "file": "Júlio César Soares.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Давиденко Валерий",
+  "page": "https://commons.wikimedia.org/wiki/File:J%C3%BAlio_C%C3%A9sar_Soares.jpg"
+ },
+ "kdb": {
+  "file": "Kevin De Bruyne (cropped).jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Светлана Бекетова",
+  "page": "https://commons.wikimedia.org/wiki/File:Kevin_De_Bruyne_(cropped).jpg"
+ },
+ "mbappe": {
+  "file": "Kylian Mbappé (46369981091).jpg",
+  "license": "CC BY 2.0",
+  "artist": "Balkan Photos",
+  "page": "https://commons.wikimedia.org/wiki/File:Kylian_Mbapp%C3%A9_(46369981091).jpg"
+ },
+ "messi": {
+  "file": "Lionel Messi 20180626.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Кирилл Венедиктов",
+  "page": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_20180626.jpg"
+ },
+ "vvd": {
+  "file": "Liverpool vs. Chelsea, UEFA Super Cup 2019-08-14 33 (cropped).jpg",
+  "license": "CC BY 4.0",
+  "artist": "Mehdi Bolourian",
+  "page": "https://commons.wikimedia.org/wiki/File:Liverpool_vs._Chelsea,_UEFA_Super_Cup_2019-08-14_33_(cropped).jpg"
+ },
+ "modric2": {
+  "file": "Luka Modric 2018.png",
+  "license": "CC BY-SA 3.0",
+  "artist": "Антон Зайцев",
+  "page": "https://commons.wikimedia.org/wiki/File:Luka_Modric_2018.png"
+ },
+ "modric": {
+  "file": "Luka Modrić in 2018.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Светлана Бекетова",
+  "page": "https://commons.wikimedia.org/wiki/File:Luka_Modri%C4%87_in_2018.jpg"
+ },
+ "salah": {
+  "file": "Mohamed Salah 2018.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Анна Нэсси",
+  "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Salah_2018.jpg"
+ },
+ "vini": {
+  "file": "Vinicius Jr 2021.jpg",
+  "license": "CC BY 3.0",
+  "artist": "Real Madrid",
+  "page": "https://commons.wikimedia.org/wiki/File:Vinicius_Jr_2021.jpg"
+ }
+}
