@@ -286,7 +286,7 @@ button:disabled{cursor:default}
 .ko{position:absolute;top:50%;z-index:3;font:var(--fi) var(--wd) max(13px,calc(60px*var(--kd)))/1 var(--fd);background:linear-gradient(180deg,#fff3a0,#ffb631 45%,#ff3b4f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(80,0,0,.5)) drop-shadow(0 0 14px rgba(255,90,40,.8));transform:translate(-50%,-50%) scale(.6) rotate(-12deg);animation:ko 1.8s cubic-bezier(.2,.9,.3,1.1) backwards;pointer-events:none}
 @keyframes ko{0%{transform:translate(-50%,-50%) scale(2.6) rotate(-12deg);opacity:0}16%{transform:translate(-50%,-50%) scale(1) rotate(-12deg);opacity:1}70%{transform:translate(-50%,-50%) scale(1) rotate(-12deg)}100%{transform:translate(-50%,-50%) scale(.6) rotate(-12deg)}}
 /* both squads on one pitch, facing each other */
-.pitch{position:relative;flex:none;height:384px;margin-top:8px;border-radius:16px;overflow:hidden;background:repeating-linear-gradient(180deg,#14773f 0 32px,#106a37 32px 64px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18),inset 0 0 40px rgba(0,20,10,.55),0 10px 22px -6px rgba(0,0,0,.65)}
+.pitch{position:relative;flex:none;height:354px;margin-top:7px;border-radius:16px;overflow:hidden;background:repeating-linear-gradient(180deg,#14773f 0 32px,#106a37 32px 64px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18),inset 0 0 40px rgba(0,20,10,.55),0 10px 22px -6px rgba(0,0,0,.65)}
 .pitch::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 50%,transparent 40%,rgba(2,10,30,.45));pointer-events:none}
 .pitch .ln{position:absolute;inset:0;width:100%;height:100%}
 .pitch .half{position:absolute;inset:0;transition:filter .6s .9s,opacity .6s .9s}
@@ -301,20 +301,23 @@ button:disabled{cursor:default}
 .tk.dc i{box-shadow:0 0 0 2.5px var(--gold),0 0 14px rgba(255,204,77,.8),0 4px 8px rgba(0,0,0,.5)}
 .tk em{position:absolute;left:21px;top:-8px;z-index:1;display:flex;align-items:center;gap:2px;padding:1px 5px 1px 2px;border-radius:9px;background:#fff;color:#0b1a40;font:var(--wn) 13px/15px var(--fn);font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.45);animation:pop .5s 1.1s backwards cubic-bezier(.2,.8,.3,1.6)}
 .tk em svg{width:13px;height:13px}
-.poss{position:absolute;left:18px;right:18px;top:181px;z-index:2;display:flex;height:22px;border-radius:11px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 6px 14px rgba(0,0,0,.5)}
+.poss{position:relative;flex:none;display:flex;height:24px;margin:8px 2px 0;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 6px 14px rgba(0,0,0,.5)}
 .poss i{display:flex;align-items:center;font:var(--fi) var(--wn) max(13px,calc(16px*var(--kn)))/1 var(--fn);transform-origin:var(--o);animation:grow .9s .4s backwards cubic-bezier(.3,.8,.3,1)}
 .poss .l{--o:0 0;padding-left:10px;background:linear-gradient(180deg,#ff6b7a,var(--red) 55%,var(--red2))}
 .poss .r{--o:100% 0;flex:1;justify-content:flex-end;padding-right:10px;background:linear-gradient(180deg,#78a6ff,var(--blue) 55%,var(--blue2))}
 .poss span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0 9px;border-radius:9px;background:rgba(4,12,34,.85);font:700 13px/18px var(--fb);white-space:nowrap}
 .poss span u{text-decoration:none;font:var(--wa) 13px/1 var(--fa);color:var(--gold)}
-.duels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.45fr);gap:6px;margin-top:8px}
-.duel{padding:6px 3px 5px;text-align:center;border-radius:12px}
-.duel div{display:flex;justify-content:center;align-items:baseline;gap:6px;font:var(--wn) max(13px,calc(20px*var(--kn)))/1 var(--fn);font-variant-numeric:tabular-nums}
-.duel div b{font-weight:inherit;color:rgba(214,226,255,.55)}
-.duel div b.w.l{color:#ff7684}.duel div b.w.r{color:#82abff}
-.duel div i{width:1px;height:14px;background:rgba(255,255,255,.25)}
-.duel span{display:block;margin-top:4px;font:600 13px/1.15 var(--fb);color:var(--mute);white-space:nowrap}
-.duel small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:var(--wa) 13px/1.3 var(--fa);color:rgba(214,226,255,.5)}
+.duels{position:relative;flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.5fr);margin-top:8px;padding:7px 8px 6px;border-radius:14px;background:linear-gradient(180deg,#1c3c80,#0b1a40);box-shadow:inset 4px 0 0 var(--red),inset -4px 0 0 var(--blue),inset 0 0 0 1.5px rgba(140,180,255,.35),inset 0 2px 0 rgba(255,255,255,.22),0 10px 22px -6px rgba(0,0,0,.65)}
+.duel{display:grid;justify-items:center;align-content:start;min-width:0;padding:0 2px;text-align:center}
+.duel+.duel{border-left:1px solid rgba(140,180,255,.18)}
+.duel div{display:flex;align-items:center;gap:4px;height:22px}
+.duel div svg{flex:none;width:17px;height:17px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.duel div b{padding:0 4px;border-radius:6px;font:var(--wn) max(13px,calc(18px*var(--kn)))/20px var(--fn);font-variant-numeric:tabular-nums;color:rgba(214,226,255,.5);white-space:nowrap}
+.duel div b.w{color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 10px var(--g)}
+.duel div b.w.l{--g:rgba(255,59,79,.55);background:linear-gradient(180deg,#ff6b7a,var(--red2))}
+.duel div b.w.r{--g:rgba(58,123,255,.55);background:linear-gradient(180deg,#78a6ff,var(--blue2))}
+.duel span{display:block;max-width:100%;margin-top:3px;font:600 13px/1.15 var(--fb);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duel small{display:block;max-width:100%;font:var(--wa) 13px/1.3 var(--fa);color:var(--gold);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @keyframes grow{from{transform:scaleX(0)}}
 .again{margin-top:auto;min-height:62px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -393,6 +396,7 @@ button:disabled{cursor:default}
       <section class="scr" id="result" hidden>
         <div class="vic" id="vic"></div>
         <div class="hero gp" id="hero"></div>
+        <div class="poss" id="poss"></div>
         <div class="pitch" id="pitch" role="img"></div>
         <div class="duels" id="duels"></div>
         <button class="btn gold again" id="again">Rematch<small>New deal, full budget</small></button>
@@ -545,17 +549,22 @@ function drawResult(){const won=RES.you.g>RES.riv.g;
  const side=(k,lost)=>`<div class="hs${lost?' lost':''}"><span class="crest">${CREST(k)}</span><b>${k==='you'?'You':'Rival'}</b><small>${RES[k].sc.map(esc).join('<br>')}</small></div>`;
  $('#hero').innerHTML=side('you',!won)+`<div class="score">${TROPHY}<strong>${RES.you.g} – ${RES.riv.g}</strong><small>Full time</small></div>`+side('riv',won)+`<div class="ko" style="left:${won?83:17}%">K.O.</div>`;
  /* token spots in px from the pitch top; x is % of width. rival attacks down, you attack up */
- const POS={riv:{GK:[50,22],CB:[32,62],LB:[80,60],CDM:[68,100],RW:[17,140],ST:[46,142],LW:[82,140]},
-  you:{ST:[50,226],RW:[83,232],CM:[20,264],CM2:[65,270],CB:[34,308],RB:[85,312],GK:[50,350]}};
+ const POS={riv:{GK:[50,22],CB:[32,60],LB:[80,58],CDM:[68,96],RW:[17,132],ST:[46,134],LW:[82,132]},
+  you:{ST:[50,198],RW:[83,204],CM:[20,238],CM2:[65,244],CB:[34,280],RB:[85,284],GK:[50,320]}};
  const goals=k=>Object.fromEntries(RES[k].sc.map(t=>{const m=t.match(/^(.*) (\d+′)$/);return [m[1],m[2]]}));
  const half=(k,lost)=>{const g=goals(k),seen={};return `<div class="half${lost?' lost':''}">`+RES[k].lu.map(([n,p,ph,card],i)=>{const key=seen[p]?p+'2':p;seen[p]=1;const [x,y]=POS[k][key];
   return `<span class="tk ${k}${card?' dc':''}" style="left:${x}%;top:${y}px;animation-delay:${.25+i*.06+(k==='riv'?.4:0)}s"><i>${ph?`<img src="${PH[ph]}" alt="">`:p}${g[n]?`<em><svg viewBox="19 22 26 26" aria-hidden="true">${BALL}</svg>${g[n]}</em>`:''}</i><b>${esc(n)}</b></span>`}).join('')+'</div>'};
  const [pl,pa,px,py]=RES.st[0];
  $('#pitch').setAttribute('aria-label',`Line-ups. Your XI: ${RES.you.lu.map(l=>l[0]).join(', ')}. Rival XI: ${RES.riv.lu.map(l=>l[0]).join(', ')}. Possession ${px}% to ${py}%.`);
- $('#pitch').innerHTML=`<svg class="ln" viewBox="0 0 358 384" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="342" height="368" rx="4"/><path d="M8 192h342"/><circle cx="179" cy="192" r="44"/><path d="M99 8v50h160V8M139 8v18h80V8M99 376v-50h160v50M139 376v-18h80v18"/><path d="M153 58a30 30 0 0 0 52 0M153 326a30 30 0 0 1 52 0"/></svg>`
-  +half('riv',won)+half('you',!won)+`<div class="poss"><i class="l" style="width:${px}%">${px}%</i><i class="r">${py}%</i><span>${pl} · <u>${pa}</u></span></div>`;
- $('#duels').innerHTML=RES.st.filter(r=>!['Possession','Fouls'].includes(r[0])).map(([l,a,x,y,u])=>{const f=v=>u==='M'?fmt(v):v;
-  return `<div class="duel gp"><div><b class="l${x>y?' w':''}">${f(x)}</b><i></i><b class="r${y>x?' w':''}">${f(y)}</b></div><span>${l}</span><small>${a}</small></div>`}).join('')}
+ $('#pitch').innerHTML=`<svg class="ln" viewBox="0 0 358 354" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="342" height="338" rx="4"/><path d="M8 177h342"/><circle cx="179" cy="177" r="40"/><circle cx="179" cy="177" r="3" fill="rgba(255,255,255,.4)"/><path d="M99 8v46h160V8M139 8v16h80V8M99 346v-46h160v46M139 346v-16h80v16"/><path d="M153 54a30 30 0 0 0 52 0M153 300a30 30 0 0 1 52 0"/></svg>`
+  +half('riv',won)+half('you',!won);
+ $('#poss').innerHTML=`<i class="l" style="width:${px}%">${px}%</i><i class="r">${py}%</i><span>${pl} · <u>${pa}</u></span>`;
+ const ICO={Shots:`<svg viewBox="19 22 26 26" aria-hidden="true">${BALL}</svg>`,
+  'On target':'<svg viewBox="0 0 24 24" fill="none" stroke="#ffcc4d" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" fill="#ffcc4d"/></svg>',
+  Corners:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v20" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M7 3h12l-3.5 4.5L19 12H7z" fill="#ffcc4d"/></svg>',
+  'Budget left':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#c9861a"/><circle cx="12" cy="11" r="10" fill="#ffcc4d"/><path d="M15.5 7.5a4.5 4.5 0 1 0 0 7M7 10h6M7 12.5h6" fill="none" stroke="#8a4f00" stroke-width="1.9" stroke-linecap="round"/></svg>'};
+ $('#duels').innerHTML=RES.st.filter(r=>ICO[r[0]]).map(([l,a,x,y,u])=>{const f=v=>u==='M'?v+'M':v;
+  return `<div class="duel"><div><b class="l${x>y?' w':''}">${f(x)}</b>${ICO[l]}<b class="r${y>x?' w':''}">${f(y)}</b></div><span>${l}</span><small>${a}</small></div>`}).join('')}
 
 function setView(v){S.view=v;clear();$('#sheetBox').innerHTML='';$('#ph').dataset.v=v;
  for(const [k,b] of [['deal','#vDeal'],['table','#vTable'],['result','#vResult']]){$(b).setAttribute('aria-pressed',v===k);$('#'+k).hidden=v!==k}
