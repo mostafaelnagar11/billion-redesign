@@ -285,33 +285,36 @@ button:disabled{cursor:default}
 .score small{font:700 13px/1 var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .ko{position:absolute;top:50%;z-index:3;font:var(--fi) var(--wd) max(13px,calc(60px*var(--kd)))/1 var(--fd);background:linear-gradient(180deg,#fff3a0,#ffb631 45%,#ff3b4f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(80,0,0,.5)) drop-shadow(0 0 14px rgba(255,90,40,.8));transform:translate(-50%,-50%) scale(.6) rotate(-12deg);animation:ko 1.8s cubic-bezier(.2,.9,.3,1.1) backwards;pointer-events:none}
 @keyframes ko{0%{transform:translate(-50%,-50%) scale(2.6) rotate(-12deg);opacity:0}16%{transform:translate(-50%,-50%) scale(1) rotate(-12deg);opacity:1}70%{transform:translate(-50%,-50%) scale(1) rotate(-12deg)}100%{transform:translate(-50%,-50%) scale(.6) rotate(-12deg)}}
-.lus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
-.lu{padding:9px 9px 8px}
-.lu h3{margin:0 0 5px;display:flex;align-items:center;justify-content:space-between;gap:6px;font:var(--fi) var(--wd) max(13px,calc(14px*var(--kd)))/1.2 var(--fd);text-transform:uppercase;letter-spacing:.04em}
-.lu h3 i{font:var(--wa) 13px/1 var(--fa);font-style:normal;color:var(--mute)}
-.lu.you{box-shadow:inset 0 3px 0 var(--red),inset 0 0 0 1.5px rgba(140,180,255,.3),0 10px 22px -6px rgba(0,0,0,.65)}
-.lu.riv{box-shadow:inset 0 3px 0 var(--blue),inset 0 0 0 1.5px rgba(140,180,255,.3),0 10px 22px -6px rgba(0,0,0,.65)}
-.lu.lost{filter:grayscale(.85);opacity:.7}
-.lu ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
-.lu li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:7px;min-height:24px;font:600 14px/1.2 var(--fb)}
-.lu li img,.lu li .pb{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 12%}
-.lu li .pb{display:grid;place-items:center;background:rgba(255,255,255,.12);font:var(--wn) max(13px,calc(13px*var(--kn)))/1.2 var(--fn);letter-spacing:-.04em;color:var(--mute)}
-.lu li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lu li small{font:var(--wn) max(13px,calc(13px*var(--kn)))/1.2 var(--fn);color:var(--mute)}
-.lu li.cardin span{color:var(--gold)}
-.lu li.cardin img{box-shadow:0 0 0 2px var(--gold)}
-.stats{margin-top:10px;padding:9px 12px 7px}
-.stats h3{margin:0 0 2px;display:flex;justify-content:space-between;font:var(--fi) var(--wd) max(13px,calc(14px*var(--kd)))/1.2 var(--fd);text-transform:uppercase;letter-spacing:.04em}
-.stats h3 i{font:var(--wa) 13px/1 var(--fa);font-style:normal;color:var(--mute)}
-.sr{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;min-height:30px}
-.sr>b{font:var(--wn) max(13px,calc(17px*var(--kn)))/1 var(--fn);font-variant-numeric:tabular-nums;color:var(--mute)}
-.sr>b.w{color:#fff}
-.sr>b:last-child{text-align:right}
-.sr .lab{display:block;text-align:center;font:600 13px/1.2 var(--fb);color:var(--mute)}
-.bars{display:grid;grid-template-columns:1fr 1fr;gap:3px;height:6px;margin-top:3px}
-.bars i{display:block;height:100%;border-radius:3px;transform-origin:var(--o);animation:grow .8s .4s backwards cubic-bezier(.3,.8,.3,1)}
-.bars .l{--o:100% 0;justify-self:end;background:linear-gradient(270deg,var(--red),#ff8a96)}
-.bars .r{--o:0 0;background:linear-gradient(90deg,var(--blue),#8fb4ff)}
+/* both squads on one pitch, facing each other */
+.pitch{position:relative;flex:none;height:384px;margin-top:8px;border-radius:16px;overflow:hidden;background:repeating-linear-gradient(180deg,#14773f 0 32px,#106a37 32px 64px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18),inset 0 0 40px rgba(0,20,10,.55),0 10px 22px -6px rgba(0,0,0,.65)}
+.pitch::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 50%,transparent 40%,rgba(2,10,30,.45));pointer-events:none}
+.pitch .ln{position:absolute;inset:0;width:100%;height:100%}
+.pitch .half{position:absolute;inset:0;transition:filter .6s .9s,opacity .6s .9s}
+.pitch .half.lost{filter:grayscale(.85) brightness(.8);opacity:.75}
+.tk{position:absolute;display:grid;justify-items:center;width:96px;margin-left:-48px;margin-top:-15px;animation:tkin .45s cubic-bezier(.2,.9,.3,1.3) backwards}
+@keyframes tkin{from{transform:scale(.3);opacity:0}}
+.tk i{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0c1c45;box-shadow:0 0 0 2px var(--tc),0 4px 8px rgba(0,0,0,.5);font:var(--wn) 13px/1 var(--fn);font-style:normal;letter-spacing:-.04em;color:var(--mute)}
+.tk i{overflow:visible}.tk i img{display:block;width:30px;height:30px;max-width:none;aspect-ratio:auto;border-radius:50%;object-fit:cover;object-position:50% 12%}
+.tk b{max-width:96px;margin-top:3px;padding:0 5px;border-radius:5px;background:rgba(4,12,34,.72);font:700 13px/16px var(--fb);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk.you{--tc:var(--red)}.tk.riv{--tc:var(--blue)}
+.tk.dc{--tc:var(--gold)}.tk.dc b{color:var(--gold)}
+.tk.dc i{box-shadow:0 0 0 2.5px var(--gold),0 0 14px rgba(255,204,77,.8),0 4px 8px rgba(0,0,0,.5)}
+.tk em{position:absolute;left:21px;top:-8px;z-index:1;display:flex;align-items:center;gap:2px;padding:1px 5px 1px 2px;border-radius:9px;background:#fff;color:#0b1a40;font:var(--wn) 13px/15px var(--fn);font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.45);animation:pop .5s 1.1s backwards cubic-bezier(.2,.8,.3,1.6)}
+.tk em svg{width:13px;height:13px}
+.poss{position:absolute;left:18px;right:18px;top:181px;z-index:2;display:flex;height:22px;border-radius:11px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 6px 14px rgba(0,0,0,.5)}
+.poss i{display:flex;align-items:center;font:var(--fi) var(--wn) max(13px,calc(16px*var(--kn)))/1 var(--fn);transform-origin:var(--o);animation:grow .9s .4s backwards cubic-bezier(.3,.8,.3,1)}
+.poss .l{--o:0 0;padding-left:10px;background:linear-gradient(180deg,#ff6b7a,var(--red) 55%,var(--red2))}
+.poss .r{--o:100% 0;flex:1;justify-content:flex-end;padding-right:10px;background:linear-gradient(180deg,#78a6ff,var(--blue) 55%,var(--blue2))}
+.poss span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0 9px;border-radius:9px;background:rgba(4,12,34,.85);font:700 13px/18px var(--fb);white-space:nowrap}
+.poss span u{text-decoration:none;font:var(--wa) 13px/1 var(--fa);color:var(--gold)}
+.duels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.45fr);gap:6px;margin-top:8px}
+.duel{padding:6px 3px 5px;text-align:center;border-radius:12px}
+.duel div{display:flex;justify-content:center;align-items:baseline;gap:6px;font:var(--wn) max(13px,calc(20px*var(--kn)))/1 var(--fn);font-variant-numeric:tabular-nums}
+.duel div b{font-weight:inherit;color:rgba(214,226,255,.55)}
+.duel div b.w.l{color:#ff7684}.duel div b.w.r{color:#82abff}
+.duel div i{width:1px;height:14px;background:rgba(255,255,255,.25)}
+.duel span{display:block;margin-top:4px;font:600 13px/1.15 var(--fb);color:var(--mute);white-space:nowrap}
+.duel small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:var(--wa) 13px/1.3 var(--fa);color:rgba(214,226,255,.5)}
 @keyframes grow{from{transform:scaleX(0)}}
 .again{margin-top:auto;min-height:62px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -377,8 +380,8 @@ button:disabled{cursor:default}
       <section class="scr" id="result" hidden>
         <div class="vic" id="vic"></div>
         <div class="hero gp" id="hero"></div>
-        <div class="lus"><div class="lu gp you" id="luY"></div><div class="lu gp riv" id="luR"></div></div>
-        <div class="stats gp" id="stats"></div>
+        <div class="pitch" id="pitch" role="img"></div>
+        <div class="duels" id="duels"></div>
         <button class="btn gold again" id="again">Rematch<small>New deal, full budget</small></button>
       </section>
 
@@ -528,11 +531,18 @@ function drawResult(){const won=RES.you.g>RES.riv.g;
  $('#vic').className='vic'+(won?'':' lose');$('#vic').innerHTML=`<b>${won?'Victory':'Defeat'}</b><span>النتيجة النهائية</span>`;
  const side=(k,lost)=>`<div class="hs${lost?' lost':''}"><span class="crest">${CREST(k)}</span><b>${k==='you'?'You':'Rival'}</b><small>${RES[k].sc.map(esc).join('<br>')}</small></div>`;
  $('#hero').innerHTML=side('you',!won)+`<div class="score">${TROPHY}<strong>${RES.you.g} – ${RES.riv.g}</strong><small>Full time</small></div>`+side('riv',won)+`<div class="ko" style="left:${won?83:17}%">K.O.</div>`;
- const lu=(k,title,ar)=>`<h3>${title}<i>${ar}</i></h3><ul>${RES[k].lu.map(([n,p,ph,card])=>`<li${card?' class="cardin"':''}>${ph?`<img src="${PH[ph]}" alt="">`:`<span class="pb">${p}</span>`}<span>${esc(n)}</span><small>${p}</small></li>`).join('')}</ul>`;
- $('#luY').innerHTML=lu('you','Your XI','تشكيلتك');$('#luR').innerHTML=lu('riv','Rival XI','الخصم');
- $('#luY').classList.toggle('lost',!won);$('#luR').classList.toggle('lost',won);
- $('#stats').innerHTML='<h3>Match stats<i>إحصائيات المباراة</i></h3>'+RES.st.map(([l,a,x,y,u])=>{const m=Math.max(x,y),f=v=>u==='M'?fmt(v):v+u,better=l==='Fouls'?(x<y?'l':x>y?'r':''):(x>y?'l':x<y?'r':'');
-  return `<div class="sr"><b class="${better==='l'?'w':''}">${f(x)}</b><div><span class="lab">${l} · ${a}</span><div class="bars"><i class="l" style="width:${x/m*100}%"></i><i class="r" style="width:${y/m*100}%"></i></div></div><b class="${better==='r'?'w':''}">${f(y)}</b></div>`}).join('')}
+ /* token spots in px from the pitch top; x is % of width. rival attacks down, you attack up */
+ const POS={riv:{GK:[50,22],CB:[32,62],LB:[80,60],CDM:[68,100],RW:[17,140],ST:[46,142],LW:[82,140]},
+  you:{ST:[50,226],RW:[83,232],CM:[20,264],CM2:[65,270],CB:[34,308],RB:[85,312],GK:[50,350]}};
+ const goals=k=>Object.fromEntries(RES[k].sc.map(t=>{const m=t.match(/^(.*) (\d+′)$/);return [m[1],m[2]]}));
+ const half=(k,lost)=>{const g=goals(k),seen={};return `<div class="half${lost?' lost':''}">`+RES[k].lu.map(([n,p,ph,card],i)=>{const key=seen[p]?p+'2':p;seen[p]=1;const [x,y]=POS[k][key];
+  return `<span class="tk ${k}${card?' dc':''}" style="left:${x}%;top:${y}px;animation-delay:${.25+i*.06+(k==='riv'?.4:0)}s"><i>${ph?`<img src="${PH[ph]}" alt="">`:p}${g[n]?`<em><svg viewBox="19 22 26 26" aria-hidden="true">${BALL}</svg>${g[n]}</em>`:''}</i><b>${esc(n)}</b></span>`}).join('')+'</div>'};
+ const [pl,pa,px,py]=RES.st[0];
+ $('#pitch').setAttribute('aria-label',`Line-ups. Your XI: ${RES.you.lu.map(l=>l[0]).join(', ')}. Rival XI: ${RES.riv.lu.map(l=>l[0]).join(', ')}. Possession ${px}% to ${py}%.`);
+ $('#pitch').innerHTML=`<svg class="ln" viewBox="0 0 358 384" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="342" height="368" rx="4"/><path d="M8 192h342"/><circle cx="179" cy="192" r="44"/><path d="M99 8v50h160V8M139 8v18h80V8M99 376v-50h160v50M139 376v-18h80v18"/><path d="M153 58a30 30 0 0 0 52 0M153 326a30 30 0 0 1 52 0"/></svg>`
+  +half('riv',won)+half('you',!won)+`<div class="poss"><i class="l" style="width:${px}%">${px}%</i><i class="r">${py}%</i><span>${pl} · <u>${pa}</u></span></div>`;
+ $('#duels').innerHTML=RES.st.filter(r=>!['Possession','Fouls'].includes(r[0])).map(([l,a,x,y,u])=>{const f=v=>u==='M'?fmt(v):v;
+  return `<div class="duel gp"><div><b class="l${x>y?' w':''}">${f(x)}</b><i></i><b class="r${y>x?' w':''}">${f(y)}</b></div><span>${l}</span><small>${a}</small></div>`}).join('')}
 
 function setView(v){S.view=v;clear();$('#sheetBox').innerHTML='';$('#ph').dataset.v=v;
  for(const [k,b] of [['deal','#vDeal'],['table','#vTable'],['result','#vResult']]){$(b).setAttribute('aria-pressed',v===k);$('#'+k).hidden=v!==k}
