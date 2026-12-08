@@ -307,17 +307,23 @@ button:disabled{cursor:default}
 .poss .r{--o:100% 0;flex:1;justify-content:flex-end;padding-right:10px;background:linear-gradient(180deg,#78a6ff,var(--blue) 55%,var(--blue2))}
 .poss span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0 9px;border-radius:9px;background:rgba(4,12,34,.85);font:700 13px/18px var(--fb);white-space:nowrap}
 .poss span u{text-decoration:none;font:var(--wa) 13px/1 var(--fa);color:var(--gold)}
-.duels{position:relative;flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.5fr);margin-top:10px;padding:7px 8px 6px;border-radius:14px;background:linear-gradient(180deg,#1c3c80,#0b1a40);box-shadow:inset 4px 0 0 var(--red),inset -4px 0 0 var(--blue),inset 0 0 0 1.5px rgba(140,180,255,.35),inset 0 2px 0 rgba(255,255,255,.22),0 10px 22px -6px rgba(0,0,0,.65)}
-.duel{display:grid;justify-items:center;align-content:start;min-width:0;padding:0 2px;text-align:center}
-.duel+.duel{border-left:1px solid rgba(140,180,255,.18)}
-.duel div{display:flex;align-items:center;gap:4px;height:22px}
-.duel div svg{flex:none;width:17px;height:17px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
-.duel div b{padding:0 4px;border-radius:6px;font:var(--wn) max(13px,calc(18px*var(--kn)))/20px var(--fn);font-variant-numeric:tabular-nums;color:rgba(214,226,255,.5);white-space:nowrap}
-.duel div b.w{color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 10px var(--g)}
-.duel div b.w.l{--g:rgba(255,59,79,.55);background:linear-gradient(180deg,#ff6b7a,var(--red2))}
-.duel div b.w.r{--g:rgba(58,123,255,.55);background:linear-gradient(180deg,#78a6ff,var(--blue2))}
-.duel span{display:block;max-width:100%;margin-top:3px;font:600 13px/1.15 var(--fb);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.duel small{display:block;max-width:100%;font:var(--wa) 13px/1.3 var(--fa);color:var(--gold);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* result page scrolls; Rematch stays pinned */
+#result{padding-bottom:0}
+.rs{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin:0 -16px;padding:0 16px 44px;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 34px),transparent)}
+.rs::-webkit-scrollbar{display:none}
+.rs>*{flex:none}
+#result .again{flex:none;margin:4px 0 22px}
+.mst{margin-top:18px}
+.mst h3{display:flex;align-items:center;justify-content:space-between;margin:0 4px 10px;font:var(--fi) var(--wd) max(13px,calc(16px*var(--kd)))/1.2 var(--fd);text-transform:uppercase;letter-spacing:.04em}
+.mst h3 i{font:var(--wa) 15px/1 var(--fa);font-style:normal;color:var(--gold)}
+.tug{position:relative;display:flex;height:34px;margin:0 2px 10px;border-radius:17px;overflow:hidden;background:#0b1a40;box-shadow:0 0 0 1.5px rgba(255,255,255,.3),0 6px 14px rgba(0,0,0,.45)}
+.tug>i{display:flex;align-items:center;min-width:52px;font:var(--fi) var(--wn) max(13px,calc(18px*var(--kn)))/1 var(--fn);font-variant-numeric:tabular-nums;transform-origin:var(--o);animation:grow .9s backwards cubic-bezier(.3,.8,.3,1)}
+.tug>.l{--o:0 0;padding-left:12px;background:linear-gradient(180deg,#ff6b7a,var(--red) 55%,var(--red2))}
+.tug>.r{--o:100% 0;flex:1;justify-content:flex-end;padding-right:12px;background:linear-gradient(180deg,#78a6ff,var(--blue) 55%,var(--blue2))}
+.tug>.lo{filter:saturate(.45) brightness(.62)}
+.tug>span{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:6px;transform:translate(-50%,-50%);padding:0 10px 0 7px;height:24px;border-radius:12px;background:rgba(4,12,34,.88);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font:700 13px/1 var(--fb);white-space:nowrap}
+.tug>span svg{flex:none;width:16px;height:16px}
+.tug>span u{text-decoration:none;font:var(--wa) 13px/1 var(--fa);color:var(--gold)}
 @keyframes grow{from{transform:scaleX(0)}}
 .again{margin-top:auto;min-height:62px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -381,11 +387,13 @@ button:disabled{cursor:default}
       </section>
 
       <section class="scr" id="result" hidden>
-        <div class="vic" id="vic"></div>
-        <div class="hero gp" id="hero"></div>
-        <div class="poss" id="poss"></div>
-        <div class="pitch" id="pitch" role="img"></div>
-        <div class="duels" id="duels"></div>
+        <div class="rs" id="rs">
+          <div class="vic" id="vic"></div>
+          <div class="hero gp" id="hero"></div>
+          <div class="poss" id="poss"></div>
+          <div class="pitch" id="pitch" role="img"></div>
+          <section class="mst" aria-label="Match stats"><h3>Match stats<i>إحصائيات المباراة</i></h3><div id="mstats"></div></section>
+        </div>
         <button class="btn gold again" id="again">Rematch<small>New deal, full budget</small></button>
       </section>
 
@@ -550,8 +558,10 @@ function drawResult(){const won=RES.you.g>RES.riv.g;
   'On target':'<svg viewBox="0 0 24 24" fill="none" stroke="#ffcc4d" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" fill="#ffcc4d"/></svg>',
   Corners:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v20" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M7 3h12l-3.5 4.5L19 12H7z" fill="#ffcc4d"/></svg>',
   'Budget left':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#c9861a"/><circle cx="12" cy="11" r="10" fill="#ffcc4d"/><path d="M15.5 7.5a4.5 4.5 0 1 0 0 7M7 10h6M7 12.5h6" fill="none" stroke="#8a4f00" stroke-width="1.9" stroke-linecap="round"/></svg>'};
- $('#duels').innerHTML=RES.st.filter(r=>ICO[r[0]]).map(([l,a,x,y,u])=>{const f=v=>u==='M'?v+'M':v;
-  return `<div class="duel"><div><b class="l${x>y?' w':''}">${f(x)}</b>${ICO[l]}<b class="r${y>x?' w':''}">${f(y)}</b></div><span>${l}</span><small>${a}</small></div>`}).join('')}
+ ICO.Fouls='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="12" height="17" rx="2" fill="#ffd23d" transform="rotate(-10 11 11)"/><rect x="8" y="4.5" width="12" height="17" rx="2" fill="#ff3b4f" transform="rotate(8 14 13)"/></svg>';
+ $('#mstats').innerHTML=RES.st.filter(r=>ICO[r[0]]).map(([l,a,x,y,u],i)=>{const f=v=>u==='M'?fmt(v):v,low=l==='Fouls',lw=low?x<y:x>y,rw=low?y<x:y>x,sh=Math.round(x/(x+y)*100);
+  return `<div class="tug" aria-label="${l}: you ${f(x)}, rival ${f(y)}"><i class="l${rw?' lo':''}" style="width:${sh}%;animation-delay:${.5+i*.12}s">${f(x)}</i><i class="r${lw?' lo':''}" style="animation-delay:${.5+i*.12}s">${f(y)}</i><span aria-hidden="true">${ICO[l]}${l} · <u>${a}</u></span></div>`}).join('');
+ $('#rs').scrollTop=0}
 
 function setView(v){S.view=v;clear();$('#sheetBox').innerHTML='';$('#ph').dataset.v=v;
  for(const [k,b] of [['deal','#vDeal'],['table','#vTable'],['result','#vResult']]){$(b).setAttribute('aria-pressed',v===k);$('#'+k).hidden=v!==k}
